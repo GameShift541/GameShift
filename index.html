@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="GameShift - Automatic gaming profiles for Windows.">
-<title>GameShift — Upgrade Your Gaming Experience</title>
+<title>GameShift — Your Game. Your Settings.</title>
 
 <style>
 :root {
@@ -140,6 +140,7 @@ h1 {
 .note {
     font-size: 12px !important;
     color: var(--muted);
+    margin-top: 15px;
 }
 
 .preview {
@@ -181,6 +182,11 @@ h1 {
     text-align: left;
     cursor: pointer;
     font-size: 15px;
+    transition: .2s;
+}
+
+.profile:hover {
+    border-color: var(--purple);
 }
 
 .profile.active {
@@ -209,6 +215,13 @@ h1 {
 input[type="range"] {
     width: 100%;
     accent-color: var(--purple);
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--purple);
+    width: 18px;
+    height: 18px;
     cursor: pointer;
 }
 
@@ -283,6 +296,22 @@ section {
     margin-top: 25px;
 }
 
+.github-button {
+    display: inline-block;
+    margin: 15px;
+    padding: 14px 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.github-button:hover {
+    border-color: var(--purple);
+    background: var(--panel);
+}
+
 footer {
     padding: 30px 7%;
     border-top: 1px solid var(--border);
@@ -334,6 +363,8 @@ footer a {
     <div class="nav-links">
         <a href="#features" data-i18n="features">Features</a>
         <a href="#download" data-i18n="download">Download</a>
+        <a href="https://github.com/GameShift541/GameShift"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
 
     <select id="language" aria-label="Language">
@@ -364,7 +395,9 @@ footer a {
         No more manual adjustments.
     </p>
 
-    <a class="btn" href="#download" data-i18n="downloadWindows">
+    <a class="btn download-link"
+       href="https://github.com/GameShift541/GameShift/releases/download/v.1.0.0/GameShift-0.2-Windows-x64.zip"
+       data-i18n="downloadWindows">
         ↓ Download for Windows
     </a>
 
@@ -374,21 +407,27 @@ footer a {
 
         <div class="preview-header">
             <strong>⚡ GameShift</strong>
-            <span class="status" data-i18n="demo">● Interactive demo</span>
+            <span class="status" data-i18n="demo">
+                ● Interactive demo
+            </span>
         </div>
 
         <div class="profiles">
 
             <button class="profile active" id="desktop"
                 onclick="switchProfile('desktop')">
-                🖥 Desktop
-                <small data-i18n="desktopProfile">Desktop profile</small>
+                🖥 <span data-i18n="desktopName">Desktop</span>
+                <small data-i18n="desktopProfile">
+                    Desktop profile
+                </small>
             </button>
 
             <button class="profile" id="gaming"
                 onclick="switchProfile('gaming')">
-                🎮 Gaming
-                <small data-i18n="gamingProfile">Gaming profile</small>
+                🎮 <span data-i18n="gamingName">Gaming</span>
+                <small data-i18n="gamingProfile">
+                    Gaming profile
+                </small>
             </button>
 
         </div>
@@ -399,6 +438,7 @@ footer a {
                 <strong id="vibranceValue">50%</strong>
             </div>
             <input id="vibrance" type="range"
+                aria-label="NVIDIA Digital Vibrance"
                 min="0" max="100" value="50">
         </div>
 
@@ -408,6 +448,7 @@ footer a {
                 <strong id="spotifyValue">80%</strong>
             </div>
             <input id="spotify" type="range"
+                aria-label="Spotify volume"
                 min="0" max="100" value="80">
         </div>
 
@@ -417,23 +458,27 @@ footer a {
                 <strong id="discordValue">100%</strong>
             </div>
             <input id="discord" type="range"
+                aria-label="Discord volume"
                 min="0" max="100" value="100">
         </div>
 
         <div class="setting resolution">
             <span data-i18n="resolution">Resolution</span>
-            <select id="resolution">
+            <select id="resolution" aria-label="Resolution">
                 <option>1920 × 1080</option>
                 <option>1280 × 960</option>
                 <option>1440 × 1080</option>
+                <option>1680 × 1050</option>
                 <option>2560 × 1440</option>
                 <option>3840 × 2160</option>
             </select>
         </div>
 
         <div class="setting resolution">
-            <span data-i18n="automatic">Automatic switching</span>
-            <input type="checkbox" checked>
+            <label for="automatic" data-i18n="automatic">
+                Automatic switching
+            </label>
+            <input id="automatic" type="checkbox" checked>
         </div>
 
         <p class="note" data-i18n="demoNote">
@@ -459,37 +504,49 @@ footer a {
         <article class="card">
             <div class="icon">🎮</div>
             <h3 data-i18n="f1">Automatic game detection</h3>
-            <p data-i18n="d1">Switch profiles automatically when a game is detected.</p>
+            <p data-i18n="d1">
+                Switch profiles automatically when a game is detected.
+            </p>
         </article>
 
         <article class="card">
             <div class="icon">🎨</div>
             <h3>NVIDIA Digital Vibrance</h3>
-            <p data-i18n="d2">Customize your color saturation for gaming and everyday use.</p>
+            <p data-i18n="d2">
+                Customize your color saturation for gaming and everyday use.
+            </p>
         </article>
 
         <article class="card">
             <div class="icon">🎧</div>
             <h3 data-i18n="f3">Smart audio mixer</h3>
-            <p data-i18n="d3">Set separate volume levels for Spotify and Discord.</p>
+            <p data-i18n="d3">
+                Set separate volume levels for Spotify and Discord.
+            </p>
         </article>
 
         <article class="card">
             <div class="icon">🖥️</div>
             <h3 data-i18n="f4">Custom resolution</h3>
-            <p data-i18n="d4">Choose different resolutions for desktop and gaming.</p>
+            <p data-i18n="d4">
+                Choose different resolutions for desktop and gaming.
+            </p>
         </article>
 
         <article class="card">
             <div class="icon">⚡</div>
             <h3 data-i18n="f5">Instant profile switching</h3>
-            <p data-i18n="d5">Switch between Desktop and Gaming manually or automatically.</p>
+            <p data-i18n="d5">
+                Switch between Desktop and Gaming manually or automatically.
+            </p>
         </article>
 
         <article class="card">
             <div class="icon">🌐</div>
             <h3 data-i18n="f6">Multiple languages</h3>
-            <p data-i18n="d6">English, Polish, German, French and Spanish.</p>
+            <p data-i18n="d6">
+                English, Polish, German, French and Spanish.
+            </p>
         </article>
 
     </div>
@@ -505,52 +562,53 @@ footer a {
         Get GameShift for your Windows PC.
     </p>
 
-    <a class="btn" href="#" id="downloadButton"
-        data-i18n="downloadWindows">
+    <a class="btn download-link"
+       href="https://github.com/GameShift541/GameShift/releases/download/v.1.0.0/GameShift-0.2-Windows-x64.zip"
+       data-i18n="downloadWindows">
         ↓ Download for Windows
     </a>
 
-    <p class="note">Windows 10 / 11 · NVIDIA GPU · x64</p>
+    <a class="github-button"
+       href="https://github.com/GameShift541/GameShift"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-i18n="viewGithub">
+        View on GitHub ↗
+    </a>
+
+    <p class="note">Windows 10 / 11 · NVIDIA GPU · x64 · ZIP</p>
+
+    <p class="note" data-i18n="installNote">
+        Download the ZIP file, extract it and launch GameShift.
+    </p>
+
+    <p class="note">
+        <a href="https://github.com/GameShift541/GameShift/releases"
+           style="color:#a78bfa"
+           data-i18n="releases">
+            All releases
+        </a>
+    </p>
 
 </section>
 
 <footer>
     © <span id="year"></span> GameShift.
     <br>
-    <a id="githubLink" href="#">GitHub</a>
-    <p>Not affiliated with NVIDIA, Discord or Spotify.</p>
+    <a href="https://github.com/GameShift541/GameShift"
+       target="_blank" rel="noopener noreferrer">GitHub</a>
+    <p data-i18n="disclaimer">
+        Not affiliated with NVIDIA, Discord or Spotify.
+    </p>
 </footer>
 
 <script>
 
-// REPLACE THESE TWO LINKS
-const DOWNLOAD_URL = "";
-const GITHUB_URL = "";
-
-// Download configuration
-document.getElementById("downloadButton")
-    .addEventListener("click", function(e) {
-        e.preventDefault();
-
-        if (DOWNLOAD_URL) {
-            window.location.href = DOWNLOAD_URL;
-        } else {
-            alert("Download is not available yet.");
-        }
-    });
-
-const githubLink = document.getElementById("githubLink");
-
-if (GITHUB_URL) {
-    githubLink.href = GITHUB_URL;
-} else {
-    githubLink.hidden = true;
-}
-
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-// Interactive profile preview
+// Interactive demo profiles
+
 let currentProfile = "desktop";
 
 const profiles = {
@@ -605,6 +663,7 @@ document.getElementById("resolution")
     });
 
 // Website translations
+
 const translations = {
     pl: {
         features: "Funkcje",
@@ -615,6 +674,8 @@ const translations = {
         description: "Automatycznie zmieniaj ustawienia obrazu i dźwięku po uruchomieniu gry. Jedna aplikacja. Dwa profile. Bez ręcznego zmieniania ustawień.",
         downloadWindows: "↓ Pobierz na Windows",
         demo: "● Interaktywne demo",
+        desktopName: "Pulpit",
+        gamingName: "Gra",
         desktopProfile: "Profil pulpitu",
         gamingProfile: "Profil gry",
         resolution: "Rozdzielczość",
@@ -634,7 +695,11 @@ const translations = {
         f6: "Wiele języków",
         d6: "Angielski, polski, niemiecki, francuski i hiszpański.",
         ready: "Gotowy na zmianę?",
-        downloadDesc: "Pobierz GameShift na swój komputer."
+        downloadDesc: "Pobierz GameShift na swój komputer.",
+        viewGithub: "Zobacz na GitHubie ↗",
+        installNote: "Pobierz plik ZIP, wypakuj go i uruchom GameShift.",
+        releases: "Wszystkie wersje",
+        disclaimer: "GameShift nie jest powiązany z NVIDIA, Discord ani Spotify."
     },
 
     de: {
@@ -646,6 +711,8 @@ const translations = {
         description: "Wechsle deine Anzeige- und Audioeinstellungen automatisch beim Spielstart.",
         downloadWindows: "↓ Für Windows herunterladen",
         demo: "● Interaktive Demo",
+        desktopName: "Desktop",
+        gamingName: "Gaming",
         desktopProfile: "Desktop-Profil",
         gamingProfile: "Gaming-Profil",
         resolution: "Auflösung",
@@ -665,7 +732,11 @@ const translations = {
         f6: "Mehrere Sprachen",
         d6: "Englisch, Polnisch, Deutsch, Französisch und Spanisch.",
         ready: "Bereit für den Wechsel?",
-        downloadDesc: "Hole dir GameShift für deinen Windows-PC."
+        downloadDesc: "Hole dir GameShift für deinen Windows-PC.",
+        viewGithub: "Auf GitHub ansehen ↗",
+        installNote: "ZIP-Datei herunterladen, entpacken und GameShift starten.",
+        releases: "Alle Versionen",
+        disclaimer: "Keine Verbindung zu NVIDIA, Discord oder Spotify."
     },
 
     fr: {
@@ -677,6 +748,8 @@ const translations = {
         description: "Modifie automatiquement tes paramètres audio et vidéo au lancement d'un jeu.",
         downloadWindows: "↓ Télécharger pour Windows",
         demo: "● Démo interactive",
+        desktopName: "Bureau",
+        gamingName: "Jeu",
         desktopProfile: "Profil bureau",
         gamingProfile: "Profil jeu",
         resolution: "Résolution",
@@ -696,7 +769,11 @@ const translations = {
         f6: "Plusieurs langues",
         d6: "Anglais, polonais, allemand, français et espagnol.",
         ready: "Prêt à changer ?",
-        downloadDesc: "Télécharge GameShift pour Windows."
+        downloadDesc: "Télécharge GameShift pour Windows.",
+        viewGithub: "Voir sur GitHub ↗",
+        installNote: "Télécharge le fichier ZIP, extrais-le et lance GameShift.",
+        releases: "Toutes les versions",
+        disclaimer: "Non affilié à NVIDIA, Discord ou Spotify."
     },
 
     es: {
@@ -708,6 +785,8 @@ const translations = {
         description: "Cambia automáticamente los ajustes de pantalla y audio al iniciar un juego.",
         downloadWindows: "↓ Descargar para Windows",
         demo: "● Demo interactiva",
+        desktopName: "Escritorio",
+        gamingName: "Juego",
         desktopProfile: "Perfil de escritorio",
         gamingProfile: "Perfil de juego",
         resolution: "Resolución",
@@ -727,7 +806,11 @@ const translations = {
         f6: "Varios idiomas",
         d6: "Inglés, polaco, alemán, francés y español.",
         ready: "¿Listo para el cambio?",
-        downloadDesc: "Consigue GameShift para Windows."
+        downloadDesc: "Consigue GameShift para Windows.",
+        viewGithub: "Ver en GitHub ↗",
+        installNote: "Descarga el archivo ZIP, extráelo e inicia GameShift.",
+        releases: "Todas las versiones",
+        disclaimer: "No afiliado a NVIDIA, Discord ni Spotify."
     }
 };
 
@@ -775,3 +858,4 @@ changeLanguage(savedLanguage);
 
 </body>
 </html>
+
