@@ -1,38 +1,777 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GameShift — Auto Vibrance & Audio for Gamers</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #0d0e14; color: #f3f4f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-    .card { background: #161822; border: 1px solid #262938; border-radius: 16px; max-width: 520px; width: 100%; padding: 36px 28px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-    .logo { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 12px; }
-    .logo span { color: #8b5cf6; }
-    .desc { color: #9ca3af; font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
-    .features { text-align: left; background: #10121a; border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; border: 1px solid #1f2230; }
-    .features li { list-style: none; margin-bottom: 10px; font-size: 14px; color: #d1d5db; }
-    .features li:last-child { margin-bottom: 0; }
-    .btn { display: block; width: 100%; background: linear-gradient(135deg, #7c3aed, #2dd4bf); color: #090a0f; font-weight: 800; font-size: 16px; padding: 15px; border-radius: 10px; text-decoration: none; transition: transform 0.15s; }
-    .btn:hover { transform: translateY(-2px); }
-    .note { margin-top: 14px; font-size: 12px; color: #6b7280; }
-    .gh-link { display: inline-block; margin-top: 18px; color: #8b5cf6; font-size: 13px; text-decoration: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GameShift - Automatic gaming profiles for Windows.">
+<title>GameShift — Upgrade Your Gaming Experience</title>
+
+<style>
+:root {
+    --bg: #09090f;
+    --panel: #13131e;
+    --purple: #8b5cf6;
+    --cyan: #22d3ee;
+    --text: #f5f5ff;
+    --muted: #9ca3af;
+    --border: #262638;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    border-bottom: 1px solid var(--border);
+    background: #09090fe8;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+select {
+    background: var(--panel);
+    color: white;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px 70px;
+    background: radial-gradient(
+        ellipse at top,
+        #28164d 0%,
+        #09090f 65%
+    );
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid #6945a9;
+    background: #8b5cf61a;
+    color: #c4b5fd;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 25px auto;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 0 8px 35px #7c3aed40;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 45px #7c3aed80;
+}
+
+.note {
+    font-size: 12px !important;
+    color: var(--muted);
+}
+
+.preview {
+    max-width: 760px;
+    margin: 55px auto 0;
+    padding: 25px;
+    background: #10101a;
+    border: 1px solid #39304e;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px #0008;
+    text-align: left;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+.profiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.profile {
+    padding: 18px;
+    background: #191925;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.profile.active {
+    border-color: var(--purple);
+    background: #8b5cf61a;
+}
+
+.profile small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.setting {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--purple);
+    cursor: pointer;
+}
+
+.resolution {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.download {
+    text-align: center;
+    background: radial-gradient(
+        ellipse at bottom,
+        #21143b,
+        #09090f 70%
+    );
+}
+
+.download .btn {
+    margin-top: 25px;
+}
+
+footer {
+    padding: 30px 7%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+footer a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+@media(max-width: 800px) {
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media(max-width: 500px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+
+    .preview {
+        padding: 16px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div class="card">
+
+<nav>
     <div class="logo">⚡ Game<span>Shift</span></div>
-    <p class="desc">Automatically boost NVIDIA Digital Vibrance and balance Spotify & Discord volume the moment you launch a game.</p>
-    <ul class="features">
-      <li>🎮 <strong>Auto Game Detection:</strong> Switches Desktop & Game profiles automatically.</li>
-      <li>🎨 <strong>NVIDIA Vibrance:</strong> Better enemy visibility in CS2, Valorant & Fortnite.</li>
-      <li>🎧 <strong>Smart Audio Mixer:</strong> Separate Spotify & Discord levels in-game.</li>
-      <li>⚡ <strong>Alt+Tab Support:</strong> Instantly reverts settings when minimized.</li>
-    </ul>
-    <a class="btn" href="https://github.com">Download for Windows (x64)</a>
-    <p class="note">Windows 10 / 11 • NVIDIA GPU required • Extract ZIP & run</p>
-    <a class="gh-link" href="https://github.com" target="_blank">View on GitHub →</a>
-  </div>
+
+    <div class="nav-links">
+        <a href="#features" data-i18n="features">Features</a>
+        <a href="#download" data-i18n="download">Download</a>
+    </div>
+
+    <select id="language" aria-label="Language">
+        <option value="en">English</option>
+        <option value="pl">Polski</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+    </select>
+</nav>
+
+<header class="hero">
+
+    <div class="tag" data-i18n="tag">
+        Built for gamers
+    </div>
+
+    <h1>
+        <span data-i18n="headline">Your game.</span><br>
+        <span class="gradient" data-i18n="headline2">
+            Your settings.
+        </span>
+    </h1>
+
+    <p data-i18n="description">
+        Automatically switch your display and audio settings
+        when you launch a game. One app. Two profiles.
+        No more manual adjustments.
+    </p>
+
+    <a class="btn" href="#download" data-i18n="downloadWindows">
+        ↓ Download for Windows
+    </a>
+
+    <p class="note">Windows 10 / 11 · NVIDIA GPU · x64</p>
+
+    <div class="preview">
+
+        <div class="preview-header">
+            <strong>⚡ GameShift</strong>
+            <span class="status" data-i18n="demo">● Interactive demo</span>
+        </div>
+
+        <div class="profiles">
+
+            <button class="profile active" id="desktop"
+                onclick="switchProfile('desktop')">
+                🖥 Desktop
+                <small data-i18n="desktopProfile">Desktop profile</small>
+            </button>
+
+            <button class="profile" id="gaming"
+                onclick="switchProfile('gaming')">
+                🎮 Gaming
+                <small data-i18n="gamingProfile">Gaming profile</small>
+            </button>
+
+        </div>
+
+        <div class="setting">
+            <div class="setting-label">
+                <span>NVIDIA Digital Vibrance</span>
+                <strong id="vibranceValue">50%</strong>
+            </div>
+            <input id="vibrance" type="range"
+                min="0" max="100" value="50">
+        </div>
+
+        <div class="setting">
+            <div class="setting-label">
+                <span>Spotify</span>
+                <strong id="spotifyValue">80%</strong>
+            </div>
+            <input id="spotify" type="range"
+                min="0" max="100" value="80">
+        </div>
+
+        <div class="setting">
+            <div class="setting-label">
+                <span>Discord</span>
+                <strong id="discordValue">100%</strong>
+            </div>
+            <input id="discord" type="range"
+                min="0" max="100" value="100">
+        </div>
+
+        <div class="setting resolution">
+            <span data-i18n="resolution">Resolution</span>
+            <select id="resolution">
+                <option>1920 × 1080</option>
+                <option>1280 × 960</option>
+                <option>1440 × 1080</option>
+                <option>2560 × 1440</option>
+                <option>3840 × 2160</option>
+            </select>
+        </div>
+
+        <div class="setting resolution">
+            <span data-i18n="automatic">Automatic switching</span>
+            <input type="checkbox" checked>
+        </div>
+
+        <p class="note" data-i18n="demoNote">
+            This is a website preview, not the Windows application.
+        </p>
+
+    </div>
+
+</header>
+
+<section id="features">
+
+    <h2 class="section-title" data-i18n="featuresTitle">
+        Everything you need.
+    </h2>
+
+    <p class="subtitle" data-i18n="featuresSubtitle">
+        Designed to simplify your gaming setup.
+    </p>
+
+    <div class="features">
+
+        <article class="card">
+            <div class="icon">🎮</div>
+            <h3 data-i18n="f1">Automatic game detection</h3>
+            <p data-i18n="d1">Switch profiles automatically when a game is detected.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🎨</div>
+            <h3>NVIDIA Digital Vibrance</h3>
+            <p data-i18n="d2">Customize your color saturation for gaming and everyday use.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🎧</div>
+            <h3 data-i18n="f3">Smart audio mixer</h3>
+            <p data-i18n="d3">Set separate volume levels for Spotify and Discord.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🖥️</div>
+            <h3 data-i18n="f4">Custom resolution</h3>
+            <p data-i18n="d4">Choose different resolutions for desktop and gaming.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">⚡</div>
+            <h3 data-i18n="f5">Instant profile switching</h3>
+            <p data-i18n="d5">Switch between Desktop and Gaming manually or automatically.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🌐</div>
+            <h3 data-i18n="f6">Multiple languages</h3>
+            <p data-i18n="d6">English, Polish, German, French and Spanish.</p>
+        </article>
+
+    </div>
+</section>
+
+<section class="download" id="download">
+
+    <h2 class="section-title" data-i18n="ready">
+        Ready to make the shift?
+    </h2>
+
+    <p class="subtitle" data-i18n="downloadDesc">
+        Get GameShift for your Windows PC.
+    </p>
+
+    <a class="btn" href="#" id="downloadButton"
+        data-i18n="downloadWindows">
+        ↓ Download for Windows
+    </a>
+
+    <p class="note">Windows 10 / 11 · NVIDIA GPU · x64</p>
+
+</section>
+
+<footer>
+    © <span id="year"></span> GameShift.
+    <br>
+    <a id="githubLink" href="#">GitHub</a>
+    <p>Not affiliated with NVIDIA, Discord or Spotify.</p>
+</footer>
+
+<script>
+
+// REPLACE THESE TWO LINKS
+const DOWNLOAD_URL = "";
+const GITHUB_URL = "";
+
+// Download configuration
+document.getElementById("downloadButton")
+    .addEventListener("click", function(e) {
+        e.preventDefault();
+
+        if (DOWNLOAD_URL) {
+            window.location.href = DOWNLOAD_URL;
+        } else {
+            alert("Download is not available yet.");
+        }
+    });
+
+const githubLink = document.getElementById("githubLink");
+
+if (GITHUB_URL) {
+    githubLink.href = GITHUB_URL;
+} else {
+    githubLink.hidden = true;
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Interactive profile preview
+let currentProfile = "desktop";
+
+const profiles = {
+    desktop: {
+        vibrance: 50,
+        spotify: 80,
+        discord: 100,
+        resolution: "1920 × 1080"
+    },
+    gaming: {
+        vibrance: 80,
+        spotify: 30,
+        discord: 100,
+        resolution: "1280 × 960"
+    }
+};
+
+function switchProfile(name) {
+    currentProfile = name;
+
+    document.querySelectorAll(".profile")
+        .forEach(el => el.classList.remove("active"));
+
+    document.getElementById(name)
+        .classList.add("active");
+
+    ["vibrance", "spotify", "discord"].forEach(key => {
+        document.getElementById(key).value =
+            profiles[name][key];
+
+        document.getElementById(key + "Value").textContent =
+            profiles[name][key] + "%";
+    });
+
+    document.getElementById("resolution").value =
+        profiles[name].resolution;
+}
+
+["vibrance", "spotify", "discord"].forEach(key => {
+    document.getElementById(key)
+        .addEventListener("input", function() {
+            profiles[currentProfile][key] = Number(this.value);
+
+            document.getElementById(key + "Value").textContent =
+                this.value + "%";
+        });
+});
+
+document.getElementById("resolution")
+    .addEventListener("change", function() {
+        profiles[currentProfile].resolution = this.value;
+    });
+
+// Website translations
+const translations = {
+    pl: {
+        features: "Funkcje",
+        download: "Pobierz",
+        tag: "Stworzone dla graczy",
+        headline: "Twoja gra.",
+        headline2: "Twoje ustawienia.",
+        description: "Automatycznie zmieniaj ustawienia obrazu i dźwięku po uruchomieniu gry. Jedna aplikacja. Dwa profile. Bez ręcznego zmieniania ustawień.",
+        downloadWindows: "↓ Pobierz na Windows",
+        demo: "● Interaktywne demo",
+        desktopProfile: "Profil pulpitu",
+        gamingProfile: "Profil gry",
+        resolution: "Rozdzielczość",
+        automatic: "Automatyczne przełączanie",
+        demoNote: "To podgląd aplikacji na stronie, a nie program Windows.",
+        featuresTitle: "Wszystko, czego potrzebujesz.",
+        featuresSubtitle: "Uprość konfigurację swojego stanowiska.",
+        f1: "Automatyczne wykrywanie gier",
+        d1: "Automatycznie przełączaj profile po wykryciu gry.",
+        d2: "Dostosuj nasycenie kolorów do gry i pulpitu.",
+        f3: "Inteligentny mikser dźwięku",
+        d3: "Ustaw osobną głośność Spotify i Discorda.",
+        f4: "Własna rozdzielczość",
+        d4: "Wybierz osobną rozdzielczość dla gry i pulpitu.",
+        f5: "Szybkie przełączanie profili",
+        d5: "Przełączaj profile ręcznie lub automatycznie.",
+        f6: "Wiele języków",
+        d6: "Angielski, polski, niemiecki, francuski i hiszpański.",
+        ready: "Gotowy na zmianę?",
+        downloadDesc: "Pobierz GameShift na swój komputer."
+    },
+
+    de: {
+        features: "Funktionen",
+        download: "Download",
+        tag: "Für Gamer entwickelt",
+        headline: "Dein Spiel.",
+        headline2: "Deine Einstellungen.",
+        description: "Wechsle deine Anzeige- und Audioeinstellungen automatisch beim Spielstart.",
+        downloadWindows: "↓ Für Windows herunterladen",
+        demo: "● Interaktive Demo",
+        desktopProfile: "Desktop-Profil",
+        gamingProfile: "Gaming-Profil",
+        resolution: "Auflösung",
+        automatic: "Automatischer Wechsel",
+        demoNote: "Dies ist eine Website-Demo, keine Windows-Anwendung.",
+        featuresTitle: "Alles, was du brauchst.",
+        featuresSubtitle: "Vereinfache dein Gaming-Setup.",
+        f1: "Automatische Spielerkennung",
+        d1: "Wechsle Profile automatisch beim Spielstart.",
+        d2: "Passe die Farbsättigung individuell an.",
+        f3: "Intelligenter Audiomixer",
+        d3: "Separate Lautstärke für Spotify und Discord.",
+        f4: "Individuelle Auflösung",
+        d4: "Unterschiedliche Auflösungen für Desktop und Spiele.",
+        f5: "Schneller Profilwechsel",
+        d5: "Wechsle Profile manuell oder automatisch.",
+        f6: "Mehrere Sprachen",
+        d6: "Englisch, Polnisch, Deutsch, Französisch und Spanisch.",
+        ready: "Bereit für den Wechsel?",
+        downloadDesc: "Hole dir GameShift für deinen Windows-PC."
+    },
+
+    fr: {
+        features: "Fonctionnalités",
+        download: "Télécharger",
+        tag: "Conçu pour les joueurs",
+        headline: "Ton jeu.",
+        headline2: "Tes paramètres.",
+        description: "Modifie automatiquement tes paramètres audio et vidéo au lancement d'un jeu.",
+        downloadWindows: "↓ Télécharger pour Windows",
+        demo: "● Démo interactive",
+        desktopProfile: "Profil bureau",
+        gamingProfile: "Profil jeu",
+        resolution: "Résolution",
+        automatic: "Changement automatique",
+        demoNote: "Ceci est une démo web, pas une application Windows.",
+        featuresTitle: "Tout ce dont tu as besoin.",
+        featuresSubtitle: "Simplifie ta configuration gaming.",
+        f1: "Détection automatique des jeux",
+        d1: "Change automatiquement de profil.",
+        d2: "Personnalise la saturation des couleurs.",
+        f3: "Mixeur audio intelligent",
+        d3: "Volumes séparés pour Spotify et Discord.",
+        f4: "Résolution personnalisée",
+        d4: "Choisis une résolution pour chaque profil.",
+        f5: "Changement rapide de profil",
+        d5: "Change de profil manuellement ou automatiquement.",
+        f6: "Plusieurs langues",
+        d6: "Anglais, polonais, allemand, français et espagnol.",
+        ready: "Prêt à changer ?",
+        downloadDesc: "Télécharge GameShift pour Windows."
+    },
+
+    es: {
+        features: "Funciones",
+        download: "Descargar",
+        tag: "Creado para jugadores",
+        headline: "Tu juego.",
+        headline2: "Tu configuración.",
+        description: "Cambia automáticamente los ajustes de pantalla y audio al iniciar un juego.",
+        downloadWindows: "↓ Descargar para Windows",
+        demo: "● Demo interactiva",
+        desktopProfile: "Perfil de escritorio",
+        gamingProfile: "Perfil de juego",
+        resolution: "Resolución",
+        automatic: "Cambio automático",
+        demoNote: "Esta es una demo web, no una aplicación de Windows.",
+        featuresTitle: "Todo lo que necesitas.",
+        featuresSubtitle: "Simplifica tu configuración gaming.",
+        f1: "Detección automática de juegos",
+        d1: "Cambia de perfil automáticamente.",
+        d2: "Personaliza la saturación de los colores.",
+        f3: "Mezclador de audio inteligente",
+        d3: "Volúmenes separados para Spotify y Discord.",
+        f4: "Resolución personalizada",
+        d4: "Elige una resolución para cada perfil.",
+        f5: "Cambio rápido de perfiles",
+        d5: "Cambia de perfil manual o automáticamente.",
+        f6: "Varios idiomas",
+        d6: "Inglés, polaco, alemán, francés y español.",
+        ready: "¿Listo para el cambio?",
+        downloadDesc: "Consigue GameShift para Windows."
+    }
+};
+
+translations.en = {};
+
+document.querySelectorAll("[data-i18n]").forEach(el => {
+    translations.en[el.dataset.i18n] =
+        el.textContent.trim();
+});
+
+function changeLanguage(lang) {
+    if (!translations[lang]) lang = "en";
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+
+        el.textContent =
+            translations[lang][key] ||
+            translations.en[key];
+    });
+
+    document.getElementById("language").value = lang;
+
+    try {
+        localStorage.setItem("gameshift-language", lang);
+    } catch (e) {}
+}
+
+document.getElementById("language")
+    .addEventListener("change", function() {
+        changeLanguage(this.value);
+    });
+
+let savedLanguage = "en";
+
+try {
+    savedLanguage =
+        localStorage.getItem("gameshift-language") || "en";
+} catch (e) {}
+
+changeLanguage(savedLanguage);
+</script>
+
 </body>
 </html>
